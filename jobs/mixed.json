@@ -1,0 +1,99 @@
+{
+  "META": {
+    "name": "mixed"
+  },
+  "SLURM": {
+    "parameters": {
+      "dynamic": {
+        "job-name-format": "{fine-tuning-method}-{dataset}"
+      },
+      "static": {
+        "account": "sci-herbrich",
+        "constraint": "ARCH:X86",
+        "partition": "aisc",
+        "gpus": 1,
+        "cpus-per-task": 16,
+        "mem": 32000,
+        "time": "12:00:00",
+        "container-image": "ghcr.io/hpi-artificial-intelligence-teaching/lora-bp-base-cuda-v4:cuda-12.2",
+        "container-mounts": "/sc:/sc",
+        "container-name": "lora-bp-dependencies",
+        "container-writable": true,
+        "container-remap-root": true,
+        "mail-type": "END,FAIL",
+        "mail-user": "slack:valentin.teutschbein",
+        "output": "out_%j.log"
+      }
+    },
+    "prerun": {
+      "commands": [
+        "export USER_DIR=$HOME"
+      ]
+    }
+  },
+  "EXPERIMENT": {
+    "prerun": {
+      "commands": [
+        "export JOB_RUNTIME_DIR={job_runtime_dir}",
+        "cd $USER_DIR/lora-bp/lora-ba",
+        "sleep $((RANDOM % 120 + 1))",
+        "eval '$(poetry env activate)'",
+        "poetry install",
+        "nvidia-smi",
+        "which poetry",
+        "apt-get update -y",
+        "apt-get install libgl1-mesa-glx -y",
+        "pwd",
+        "whoami"
+      ]
+    },
+    "run": {
+      "exec": {
+        "command": "poetry run python -m",
+        "target": "training"
+      },
+      "args": {
+        "dataset": [
+          "nlu",
+          "nlu",
+          "nlg",
+          "nlg",
+          "qa",
+          "qa"
+        ],
+	"fine-tuning-method": [
+          "lora",
+          "ff",
+          "lora",
+          "ff",
+          "lora",
+          "ff"
+        ],
+        "learning-rate": [
+          5e-5,
+          2e-5,
+          5e-5,
+          2e-5,
+          5e-5,
+          2e-5
+        ],
+        "lora-alpha": [
+          16
+        ],
+        "lora-dropout": [
+          0.1
+        ],
+        "epochs": [
+          3
+        ],
+        "batch-size": [
+          4
+        ],
+        "gradient-accumulation-steps": [
+          4
+        ]
+      }
+    }
+  }
+}
+

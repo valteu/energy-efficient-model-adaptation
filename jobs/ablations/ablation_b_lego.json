@@ -1,0 +1,95 @@
+{
+  "META": {
+    "name": "ablation_b_lego_lora"
+  },
+  "SLURM": {
+    "parameters": {
+      "dynamic": {
+        "job-name-format": "b_lego-{scenario}-{optimization-method}"
+      },
+      "static": {
+        "account": "sci-herbrich",
+        "partition": "gpu,aisc",
+	      "exclude": "ga01,ga02,ga03,gp01,gp02,gp03,gp04,gx26,gx24,gx17v1",
+        "constraint": "ARCH:X86",
+        "gpus": 1,
+        "cpus-per-task": 16,
+        "mem": 32000,
+        "time": "72:00:00",
+        "container-image": "ghcr.io/hpi-artificial-intelligence-teaching/lora-bp-base-cuda-v4:cuda-12.2",
+        "container-mounts": "/sc:/sc",
+        "container-name": "lora-bp-dependencies",
+        "container-writable": true,
+        "container-remap-root": true,
+        "mail-type": "END,FAIL",
+        "mail-user": "slack:valentin.teutschbein",
+        "output": "out_%j.log"
+      }
+    },
+    "prerun": {
+      "commands": [
+        "export USER_DIR=$HOME"
+      ]
+    }
+  },
+  "EXPERIMENT": {
+    "prerun": {
+      "commands": [
+        "export JOB_RUNTIME_DIR={job_runtime_dir}",
+        "sleep $((RANDOM % 240 + 1))",
+        "cd $USER_DIR/lora-bp/lora-ba",
+        "eval '$(poetry env activate)'",
+        "poetry install",
+        "which poetry",
+        "apt-get update -y",
+        "apt-get install libgl1-mesa-glx -y",
+        "nvidia-smi",
+        "pip install nevergrad",
+        "pwd",
+        "whoami"
+      ]
+    },
+    "run": {
+      "exec": {
+        "command": "python -m",
+        "target": "merging.lego_lora"
+      },
+      "args": {
+        "scenario": [
+          "ablation_b_2",
+          "ablation_b_2",
+          "ablation_b_2",
+          "ablation_b_3",
+          "ablation_b_3",
+          "ablation_b_3",
+          "ablation_b_4",
+          "ablation_b_4",
+          "ablation_b_4",
+          "ablation_b_5",
+          "ablation_b_5",
+          "ablation_b_5",
+          "ablation_b_6",
+          "ablation_b_6",
+          "ablation_b_6"
+        ],
+        "optimization-method": [
+          "none",
+          "bo",
+          "grid",
+          "none",
+          "bo",
+          "grid",
+          "none",
+          "bo",
+          "grid",
+          "none",
+          "bo",
+          "grid",
+          "none",
+          "bo",
+          "grid"
+        ]
+      }
+    }
+  }
+}

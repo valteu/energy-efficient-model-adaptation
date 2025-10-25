@@ -1,0 +1,4 @@
+,num_trainable_parameters,backward_flops_sum
+forward_backward_optimizer_energy_sum,0.67 (3.70e-14),0.83 (8.04e-27)
+forward_backward_optimizer_nvidia_time_sum,0.65 (1.83e-13),0.78 (4.42e-22)
+forward_backward_optimizer_nvidia_memory_max,0.71 (2.51e-16),0.84 (2.75e-28)

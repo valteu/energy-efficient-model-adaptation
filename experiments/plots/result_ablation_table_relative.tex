@@ -1,0 +1,19 @@
+\begin{table}[ht]
+\centering
+\caption{Aggregated relative results (mean (std)) per model.}
+\begin{tabular}{lcccc}
+\toprule
+Method & \makecell{Avg. Accuracy\\Merging 2 Tasks} & \makecell{Avg. Accuracy\\Merging 6 Tasks} & \makecell{Difference\\(6-2)} & Energy (Joule) \\
+\midrule
+Linear & \makecell{0.772} & \makecell{0.761} & \makecell{-0.012} & 395 \\
+DARE-Linear & \makecell{0.835} & \makecell{0.811} & \makecell{-0.024} & 306 \\
+TIES & \makecell{0.922} & \makecell{0.866} & \makecell{-0.056} & 286 \\
+LoRA-LEGO & \makecell{0.970} & \makecell{0.876} & \makecell{-0.094} & 657 \\
+LoRAHub & \makecell{0.953} & \makecell{0.850} & \makecell{-0.103} & 498406 \\
+LoRA-SOUPS & \makecell{1.018} & \makecell{0.946} & \makecell{-0.072} & 7780581 \\
+VERA-SOUPS & \makecell{1.052} & \makecell{0.963} & \makecell{-0.089} & 7905819 \\
+FFT & \makecell{1.149} & \makecell{1.093} & \makecell{-0.056} & 2566952 \\
+LoRA & \makecell{1.126} & \makecell{1.067} & \makecell{-0.059} & 2867363 \\
+\bottomrule
+\end{tabular}
+\end{table}

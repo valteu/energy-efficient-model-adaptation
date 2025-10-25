@@ -1,0 +1,102 @@
+{
+  "META": {
+    "name": "lego"
+  },
+  "SLURM": {
+    "parameters": {
+      "dynamic": {
+        "job-name-format": "lego-{scenario}"
+      },
+      "static": {
+        "account": "sci-herbrich",
+        "partition": "aisc",
+        "constraint": "ARCH:X86",
+        "gpus": 1,
+        "cpus-per-task": 16,
+        "mem": 32000,
+        "time": "2:00:00",
+        "container-image": "ghcr.io/hpi-artificial-intelligence-teaching/lora-bp-base-cuda-v4:cuda-12.2",
+        "container-mounts": "/sc:/sc",
+        "container-name": "lora-bp-dependencies",
+        "container-writable": true,
+        "container-remap-root": true,
+        "mail-type": "END,FAIL",
+        "mail-user": "slack:valentin.teutschbein",
+        "output": "out_%j.log"
+      }
+    },
+    "prerun": {
+      "commands": [
+        "export USER_DIR=$HOME"
+      ]
+    }
+  },
+  "EXPERIMENT": {
+    "prerun": {
+      "commands": [
+        "export JOB_RUNTIME_DIR={job_runtime_dir}",
+        "sleep $((RANDOM % 120 + 1))",
+        "cd $USER_DIR/lora-bp/lora-ba",
+        "eval '$(poetry env activate)'",
+        "poetry install",
+        "nvidia-smi",
+        "which poetry",
+        "apt-get update -y",
+        "apt-get install libgl1-mesa-glx -y",
+        "pip install nevergrad",
+        "pwd",
+        "whoami"
+      ]
+    },
+    "run": {
+      "exec": {
+        "command": "python -m",
+        "target": "merging.lego_lora"
+      },
+      "args": {
+        "scenario": [
+          "nlg_0",
+          "nlg_1",
+          "nlg_2",
+          "nlg_3",
+          "nlu_0",
+          "nlu_1",
+          "nlu_2",
+          "nlu_3",
+          "qa_0",
+          "qa_1",
+          "qa_2",
+          "qa_3",
+          "ablation_a_2",
+          "ablation_a_3",
+          "ablation_a_4",
+          "ablation_a_5",
+          "ablation_a_6",
+          "ablation_b_2",
+          "ablation_b_3",
+          "ablation_b_4",
+          "ablation_b_5",
+          "ablation_c_2",
+          "ablation_c_3",
+          "ablation_c_4",
+          "ablation_c_5",
+          "ablation_d_2",
+          "ablation_d_3",
+          "ablation_d_4",
+          "ablation_d_5",
+          "ablation_e_2",
+          "ablation_e_3",
+          "ablation_e_4",
+          "ablation_e_5",
+          "ablation_f_2",
+          "ablation_f_3",
+          "ablation_f_4",
+          "ablation_f_5"
+        ],
+        "optimization-method": [
+          "none"
+        ]
+      }
+    }
+  }
+}

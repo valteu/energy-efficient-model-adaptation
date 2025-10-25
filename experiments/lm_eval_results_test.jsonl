@@ -1,0 +1,2 @@
+{"model": "nlu_winogrande_bj_ff_v1", "results": {"winogrande_winogrande_acc_score": 0.6677190213101816, "winogrande_winogrande_acc_sem": 0.01323831655423641}, "timestamp": "2025-09-11T18:01:05Z"}
+{"model": "nlu_winogrande_valteu_ff_v1", "results": {"winogrande_winogrande_acc_score": 0.6740331491712708, "winogrande_winogrande_acc_sem": 0.013173782636922237}, "timestamp": "2025-09-11T18:04:10Z"}
